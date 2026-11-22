@@ -175,48 +175,6 @@ chapters:
     layers:
       show: [stream-ice-8000]
 
-  - id: stream-overview
-    title: The Wider View
-    description: >-
-      <p>Zooming out reveals how these local drainage pathways
-      form a network beneath Greenland's ice sheet.</p>
-    center: [-42.0, 72.0]
-    zoom: 3
-    pitch: 0
-    bearing: 0
-    alignment: left
-    layers:
-      hide: [Greenland_Bed_Visual, stream-ice-8000]
-
-  - id: mississippi
-    title: Outlet
-    description: >-
-      <p>A chapter can show an image above its text with <code>image:</code>,
-      a file in <code>img/</code>. This is Harold Fisk's 1944 map of the
-      Mississippi's ancient courses, near where the map has flown to.</p>
-    image: "img/fisk02.jpg"
-    center: [-42.0, 72.0]
-    zoom: 5
-    pitch: 0
-    bearing: 0
-    alignment: left
-
-    layers:
-      hide: [central-park]
-
-  - id: outro
-    title: Back to New York
-    description: >-
-      <p><code>rotateAnimation: true</code> turns the camera slowly while this
-      chapter is on screen. Edit <code>stories/nyc.yaml</code> to write
-      your own story.</p>
-    center: [-42.0, 80.0]
-    zoom: 2.5
-    pitch: 0
-    bearing: 0
-    alignment: left
-
-
 footer: >-
   <p>Data: 2018 Central Park Squirrel Census (NYC Open Data). Basemap:
   OpenFreeMap, © OpenStreetMap contributors.</p>
