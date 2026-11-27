@@ -40,8 +40,11 @@ layers:
     source:
       type: raster
       tiles:
-        - "Greenaland_Bed_Visual/{z}/{x}/{y}.png"
-      bounds: [-92.8125, 57.326522, 11.25, 84.267172]
+        - "greenland-bed-only/{z}/{x}/{y}.png"
+      # Coverage of the new bed-only XYZ pyramid at zoom 7.
+      # Bounds limit tile requests; they do not stretch or reposition tiles.
+      bounds: [-73.125, 58.813742, -11.25, 83.676943]
+      scheme: xyz
       tileSize: 256
       minzoom: 0
       maxzoom: 7
@@ -49,6 +52,8 @@ layers:
       visibility: none
     paint:
       raster-opacity: 0.85
+      # Fixed at the previous contrast slider's 70% setting.
+      raster-contrast: 0.36
 
   - id: stream-ice-8000
     type: line
@@ -174,6 +179,19 @@ chapters:
     alignment: left
     layers:
       show: [stream-ice-8000]
+
+  - id: stream-return
+    title: Following the Flow
+    description: >-
+      <p>Moving particles trace Greenland's modelled
+      drainage pathways beneath the ice.</p>
+    center: [-42.0, 72.0]
+    zoom: 3
+    pitch: 0
+    bearing: 0
+    alignment: left
+    layers:
+      show: [Greenland_Bed_Visual, stream-ice-8000]
 
 footer: >-
   <p>Data: 2018 Central Park Squirrel Census (NYC Open Data). Basemap:

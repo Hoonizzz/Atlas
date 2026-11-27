@@ -25,7 +25,7 @@
   </script>
 </head>
 
-<body class="bleed">
+<body class="bleed atlas">
   <section class="atlas-loader" role="status" aria-live="polite" aria-label="Loading atlas">
     <div class="atlas-loader-content">
       <span class="atlas-loader-spinner" aria-hidden="true"></span>
@@ -36,15 +36,6 @@
     </div>
   </section>
   <script type="module" src="js/startup.js"></script>
-  <header class="site-header">
-    <div class="container">
-      <a class="site-name" href="./">Matter, Unwritten</a>
-
-      <nav class="site-nav">
-        <a href="scrollytelling.html" aria-current="page">Scrollytelling</a>
-      </nav>
-    </div>
-  </header>
 
   <main>
     <ml-scrollytelling src="stories/nyc.yaml"></ml-scrollytelling>
@@ -81,6 +72,32 @@
     </div>
   </aside>
 
+  <div class="bed-lens" role="img" aria-label="Magnified bed terrain at the pointer" hidden>
+    <div class="bed-lens-map"></div>
+    <span class="bed-lens-crosshair" aria-hidden="true"></span>
+    <span class="bed-lens-label" aria-hidden="true">4×</span>
+  </div>
+  <script type="module" src="js/bed-lens.js"></script>
+  <dialog class="site-viewer" aria-labelledby="site-viewer-title">
+    <section class="site-viewer-panel">
+      <header class="site-viewer-heading">
+        <div><h2 id="site-viewer-title"></h2><p class="site-viewer-coordinates"></p></div>
+        <button class="site-viewer-close" type="button" aria-label="Close satellite image">×</button>
+      </header>
+      <div class="site-viewer-square">
+        <div class="site-viewer-map" role="region" aria-label="Satellite map. Drag to explore."></div>
+        <p class="site-viewer-status" role="status">Loading satellite image…</p>
+      </div>
+      <footer class="site-viewer-footer">
+        <div class="site-viewer-zoom">
+          <button class="site-viewer-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button class="site-viewer-zoom-in" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </footer>
+    </section>
+  </dialog>
+  <script type="module" src="js/candidate-sites.js"></script>
+
   <!-- Allow dragging only while exploring the stream detail chapter. -->
   <script type="module">
     const story = document.querySelector("ml-scrollytelling");
@@ -89,7 +106,7 @@
       await customElements.whenDefined("ml-scrollytelling");
       const map = await story.mapReady();
       const updateDragging = chapterId => {
-        if (chapterId === "stream-detail") {
+        if (["stream-detail", "stream-return"].includes(chapterId)) {
           map.dragPan.enable();
         } else {
           map.dragPan.disable();
@@ -114,12 +131,15 @@
       geojson: "data/streams-lines.geojson.gz",
       chapter: "stream-detail",
       particleCount: 5000,
-      speed: 10,
+      speed: 20,
       metresPerSecond: 1000,
       updateInterval: 30,
       particleRadius: 2,
       particleColor: "#A8F3FF"
-    };
+    }
+
+    const isFlowChapter = chapterId =>
+      chapterId === SETTINGS.chapter || chapterId === "stream-return";
 
     const SOURCE_ID = "animated-water-source";
     const LAYER_ID = "animated-water-particles";
@@ -143,9 +163,11 @@
     const countInput = document.getElementById("flow-count");
     const rasterBrightness = new Map();
 
-    function updateBackground() {
+    function updateBackground(chapterId = story.activeChapterId) {
       if (!map) return;
-      const factor = controls.hidden ? 1 : 1 - Number(darknessInput.value) / 100;
+      const factor = chapterId === "streams"
+        ? 0.5
+        : isFlowChapter(chapterId) ? 1 - Number(darknessInput.value) / 100 : 1;
       for (const [id, brightness] of rasterBrightness) {
         map.setPaintProperty(id, "raster-brightness-min", brightness.min * factor);
         map.setPaintProperty(id, "raster-brightness-max", brightness.max * factor);
@@ -154,8 +176,12 @@
 
     function updateControls(chapterId) {
       controls.hidden = chapterId !== SETTINGS.chapter;
-      updateBackground();
-    }
+      updateBackground(chapterId);
+      if (map && map.getLayer(LAYER_ID)) {
+        map.setPaintProperty(LAYER_ID, "circle-radius",
+          chapterId === "stream-return" ? SETTINGS.particleRadius * 0.8 : SETTINGS.particleRadius);
+      } 
+    } 
 
     darknessInput.addEventListener("input", () => {
       updateBackground();
@@ -176,7 +202,7 @@
       if (!particles.length && map) {
         map.getSource(SOURCE_ID)?.setData(emptyGeoJSON());
       }
-      if (map && story.activeChapterId === SETTINGS.chapter && !map.isMoving()) {
+      if (map && isFlowChapter(story.activeChapterId) && !map.isMoving()) {
         startParticles();
       }
     });
@@ -375,9 +401,11 @@
         pendingMoveEnd = null;
       }
 
+      // Keep the existing particles moving while zooming between flow views.
+      if (map && isFlowChapter(chapterId) && running) return;
       stopParticles();
 
-      if (chapterId !== SETTINGS.chapter || !map) return;
+      if (!isFlowChapter(chapterId) || !map) return;
 
       // Ignore camera movements that belong to older chapters.
       const beginAfterZoom = () => {
@@ -385,7 +413,7 @@
 
         if (
           token === chapterToken &&
-          story.activeChapterId === SETTINGS.chapter &&
+          isFlowChapter(story.activeChapterId) &&
           !map.isMoving()
         ) {
           startParticles();

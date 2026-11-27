@@ -228,6 +228,11 @@ body.bleed main {
   padding: var(--header-h) 0 0;
 }
 
+/* The atlas has no navigation header; map and controls use the full viewport. */
+body.atlas {
+  --header-h: 0rem;
+}
+
 .site-footer {
   padding: 1.25rem 0;
   font-size: 0.875rem;
@@ -471,6 +476,143 @@ ml-scrollytelling .scrolly-chapter.align-left .chapter-content {
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+.bed-lens {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(18rem, 40vw, 40vh);
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 255 255 / 0.95);
+  border-radius: 0.25rem;
+  box-shadow: 0 6px 28px rgb(0 0 0 / 0.5);
+  background: #121e2b;
+  overflow: hidden;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.bed-lens[hidden] { display: none; }
+.candidate-site-marker {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.candidate-site-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 9.5px;
+  background: #ffe23b;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.candidate-site-marker:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.site-viewer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  bottom: auto;
+  left: auto;
+  z-index: 50;
+  width: min(25rem, 40vw, calc(100dvh - 5rem));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #edf5fa;
+  overflow: auto;
+}
+.site-viewer[open] { display: block; }
+.site-viewer-panel {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #121e2b;
+  box-shadow: 0 12px 60px rgb(0 0 0 / 0.45);
+}
+.site-viewer-heading {
+  background: #121e2b;
+  color: #edf5fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  gap: 1rem;
+}
+.site-viewer-heading h2 { margin: 0; font-size: 1rem; }
+.site-viewer-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.site-viewer-heading .site-viewer-close { flex-shrink: 0; }
+.site-viewer-coordinates { margin: 0.2rem 0 0; font-size: 0.75rem; color: #b8cbd9; }
+.site-viewer-square { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
+/* Render 3x the visible width/height: the clipped outer area preloads
+   one viewport of imagery on every side without changing the visible scale. */
+.site-viewer-map { position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; }
+.site-viewer-map .maplibregl-canvas { touch-action: none; }
+.site-viewer-status[hidden] { display: none; }
+.site-viewer-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  font-size: 0.875rem;
+  text-align: center;
+  background: rgb(18 30 43 / 0.92);
+  pointer-events: none;
+}
+.site-viewer-footer { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: 0.5rem 1rem; font-size: 0.65rem; }
+.site-viewer-zoom { display: flex; gap: 0.5rem; }
+.site-viewer button { width: 2rem; height: 2rem; padding: 0; border: 1px solid #627b8c; border-radius: 0.3rem; background: #203448; color: white; font: inherit; font-size: 1.25rem; cursor: pointer; }
+.site-viewer button:disabled { opacity: 0.35; cursor: default; }
+
+/* Retain chapter geometry so hiding the card does not change scrolling. */
+html.candidate-sites-active ml-scrollytelling .scrolly-chapter .chapter-content {
+  visibility: hidden;
+  pointer-events: none;
+}
+html.site-viewer-open .flow-controls { visibility: hidden; }
+
+@media (max-width: 639px) {
+  .site-viewer { top: 0.75rem; right: 0.75rem; width: min(22rem, calc(100vw - 1.5rem), calc(100dvh - 5rem)); }
+}
+
+html.bed-lens-visible,
+html.bed-lens-visible * { cursor: none !important; }
+.bed-lens-map { position: absolute; inset: 0; }
+.bed-lens-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 2px black;
+}
+.bed-lens-label {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.2rem;
+  background: rgb(18 30 43 / 0.8);
+  color: white;
+  font-size: 0.75rem;
 }
 
 .ice-velocity-status {
