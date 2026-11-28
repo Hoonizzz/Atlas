@@ -106,7 +106,7 @@ async function prepareMap() {
 async function prepareAssets() {
   await Promise.all([
     document.fonts.ready,
-    ...["img/fisk02.jpg", "img/flow-controls/Icon.png", "img/flow-controls/icon2.png", "img/flow-controls/icon3.png"].map(url => {
+    ...["melting.jpg", "img/fisk02.jpg", "img/flow-controls/Icon.png", "img/flow-controls/icon2.png", "img/flow-controls/icon3.png"].map(url => {
       const image = new Image();
       image.src = url;
       return image.decode();
