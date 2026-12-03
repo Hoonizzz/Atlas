@@ -179,6 +179,7 @@ chapters:
     alignment: left
     layers:
       show: [stream-ice-8000]
+      hide: [Greenland_Bed_Visual]
 
   - id: stream-return
     title: Following the Flow
@@ -191,7 +192,8 @@ chapters:
     bearing: 0
     alignment: left
     layers:
-      show: [Greenland_Bed_Visual, stream-ice-8000]
+      show: [stream-ice-8000]
+      hide: [Greenland_Bed_Visual]
 
 footer: >-
   <p>Data: 2018 Central Park Squirrel Census (NYC Open Data). Basemap:
