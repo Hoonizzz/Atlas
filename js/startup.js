@@ -1,3 +1,4 @@
+import { researchChaptersReady } from "./research-chapters.js";
 const story = document.querySelector("ml-scrollytelling");
 const loader = document.querySelector(".atlas-loader");
 const detail = loader.querySelector(".atlas-loader-detail");
@@ -101,12 +102,13 @@ const startupTimeout = setTimeout(() => failLoading(new Error("Atlas startup tim
 async function prepareMap() {
   await customElements.whenDefined("ml-scrollytelling");
   map = await story.mapReady();
+  await researchChaptersReady;
   completeLoadingTask("map");
 }
 async function prepareAssets() {
   await Promise.all([
     document.fonts.ready,
-    ...["melting.jpg", "img/fisk02.jpg", "img/flow-controls/Icon.png", "img/flow-controls/icon2.png", "img/flow-controls/icon3.png"].map(url => {
+    ...["img/kangerlussuaq/1.jpg", "img/kangerlussuaq/2.jpg", "melting.jpg", "img/rock-flour/1.jpg", "img/rock-flour/2.png", "img/rock-flour/3.jpg", "img/rock-flour/4.png", "img/fisk02.jpg", "img/flow-controls/Icon.png", "img/flow-controls/icon2.png", "img/flow-controls/icon3.png"].map(url => {
       const image = new Image();
       image.src = url;
       return image.decode();

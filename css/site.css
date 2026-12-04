@@ -253,6 +253,7 @@ body.atlas {
   object-position: center;
 }
 .atlas-cover-title {
+  background: #000;
   display: grid;
   place-items: center;
   padding: clamp(1rem, 4vw, 4rem);
@@ -262,6 +263,99 @@ body.atlas {
   font-size: clamp(1.5rem, 4vw, 4.5rem);
   line-height: 1.15;
   font-weight: 600;
+}
+
+.meltwater-comparison { min-height: 100svh; display: grid; align-items: center; padding: clamp(3rem, 7vh, 6rem) clamp(1.5rem, 7vw, 8rem); background: #000; color: #fff; }
+.meltwater-layout { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); width: 100%; max-width: 80rem; margin: 0 auto; }
+.meltwater-copy h2 { margin: 0 0 1.75rem; font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.15; }
+.meltwater-copy p { font-size: clamp(0.875rem, 1.05vw, 1rem); line-height: 1.65; margin: 0 0 1.25rem; }
+.meltwater-copy .meltwater-source { font-size: 0.7rem; }
+.meltwater-source a { color: #fff; text-underline-offset: 0.2em; }
+.meltwater-figure { margin: 0; min-width: 0; }
+.image-curtain { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; isolation: isolate; background: #121e2b; }
+.image-curtain img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.curtain-before { clip-path: inset(0 calc(100% - var(--curtain-position)) 0 0); }
+.curtain-label { position: absolute; top: 1rem; padding: 0.4rem 0.6rem; background: #121e2be6; color: #fff; font-size: 0.75rem; pointer-events: none; }
+.curtain-label-before { left: 1rem; }
+.curtain-label-after { right: 1rem; }
+.curtain-divider { position: absolute; top: 0; bottom: 0; left: var(--curtain-position); width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.curtain-divider span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid #fff; border-radius: 50%; background: #121e2b; font-size: 1.5rem; }
+.curtain-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.image-curtain:focus-within { outline: 2px solid #fff; outline-offset: 4px; }
+.meltwater-figure figcaption { margin-top: 1rem; text-align: center; font-size: 0.8rem; line-height: 1.5; }
+@media (max-width: 767px) { .meltwater-layout { grid-template-columns: 1fr; } .curtain-label { top: 0.5rem; font-size: 0.65rem; } .curtain-label-before { left: 0.5rem; } .curtain-label-after { right: 0.5rem; } }
+
+.rock-flour-research {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(3rem, 7vh, 6rem) clamp(1.5rem, 7vw, 8rem);
+  background: #000;
+  color: #fff;
+}
+.rock-flour-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(3rem, 8vw, 8rem);
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+.rock-flour-copy h2 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.rock-flour-copy p { margin: 0 0 1.25rem; font-size: clamp(0.875rem, 1.05vw, 1rem); line-height: 1.65; }
+.rock-flour-copy .rock-flour-sources { margin-bottom: 0; font-size: 0.7rem; }
+.rock-flour-research a { color: #fff; text-underline-offset: 0.2em; }
+.rock-flour-carousel { min-width: 0; }
+.rock-flour-slide { margin: 0; }
+.rock-flour-slide[hidden] { display: none; }
+.rock-flour-slide img {
+  display: block;
+  width: min(100%, 52svh, 34rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.rock-flour-slide figcaption {
+  max-width: 34rem;
+  min-height: 5.5em;
+  margin: 1.25rem auto 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.rock-flour-image-source { margin: 0.5rem auto 0; max-width: 34rem; color: #fff; font-size: 0.7rem; line-height: 1.5; text-align: center; }
+.rock-flour-navigation { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.rock-flour-steps { display: flex; gap: 0.4rem; }
+.rock-flour-navigation button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.rock-flour-navigation .rock-flour-prev,
+.rock-flour-navigation .rock-flour-next { font-size: 1.5rem; }
+.rock-flour-navigation button:hover,
+.rock-flour-navigation button[aria-current="true"] { border-color: #fff; }
+.rock-flour-navigation button:focus-visible,
+.rock-flour-carousel:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .rock-flour-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .rock-flour-slide img { width: min(100%, 30rem); }
+  .rock-flour-navigation { gap: 0.75rem; }
+  .rock-flour-steps { gap: 0; }
 }
 
 .site-footer {
@@ -429,7 +523,33 @@ html ml-scrollytelling {
   --ml-scrolly-map-height: calc(100vh - var(--header-h));
 }
 
+/* Full-screen research chapters between the existing map chapters. */
+html ml-scrollytelling .scrolly-chapter.research-chapter {
+  width: 100%; max-width: none; min-height: 100svh;
+  padding: 0; margin: 0; opacity: 1;
+  background: #000;
+  isolation: isolate;
+}
+html ml-scrollytelling .scrolly-chapter.research-chapter .chapter-content {
+  width: 100%; max-width: none; padding: 0; margin: 0;
+  background: #000; color: #fff; border-radius: 0;
+  /* Research panels must stay opaque even when the story marks them inactive
+     during a transition. The map chapters keep their usual fading behaviour. */
+  box-shadow: none; transform: none !important; opacity: 1 !important;
+}
+
 /* ------------------------------------------------------------ Home page -- */
+html ml-scrollytelling .scrolly-footer:has(.atlas-data-credits) {
+  background: #000; color: #fff; padding: clamp(3rem, 7vh, 6rem) clamp(1.5rem, 7vw, 8rem);
+}
+.atlas-data-credits { max-width: 80rem; margin: 0 auto; text-align: left; }
+.atlas-data-credits h2 { margin: 0 0 2.5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.atlas-data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
+.atlas-data-grid h3 { margin: 0 0 1rem; font-size: 1.05rem; color: #fff; }
+.atlas-data-grid p { margin: 0 0 0.8rem; font-size: 0.875rem; line-height: 1.65; color: #ddd; }
+.atlas-data-grid a { color: #fff; text-underline-offset: 0.2em; }
+@media (max-width: 767px) { .atlas-data-grid { grid-template-columns: 1fr; } }
+
 .home h4 {
   margin-top: 0;
   font-size: 1rem;

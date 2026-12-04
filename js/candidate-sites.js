@@ -1,16 +1,7 @@
 import { Marker } from "maplibre-gl";
 import { openSiteViewer, closeSiteViewer } from "./site-viewer.js";
 
-// User-selected candidate sites. Map coordinates are [longitude, latitude].
-const sites = [
-  { name: "Watson River Delta", coordinates: [-50.8639, 66.9650] },
-  { name: "Umiiviit River", coordinates: [-50.8103, 66.8338] },
-  { name: "Pakitsuup South River", coordinates: [-50.4648, 69.4350] },
-  { name: "Orpigsoq Fjord", coordinates: [-50.9126, 68.6419] },
-  { name: "Naujat Kuat / Ameralik Fjord", coordinates: [-50.2086, 64.2104] },
-  { name: "Frederikshåb Isblink", coordinates: [-50.3167, 62.4833] },
-  { name: "Qalerallit Imaat", coordinates: [-46.6000, 60.9500] }
-];
+import { satelliteSites as sites } from "./satellite-sites.js";
 
 const story = document.querySelector("ml-scrollytelling");
 let map;

@@ -1,0 +1,60 @@
+{
+  "source": "Dataforsyningen / Klimadatastyrelsen ? SPOT",
+  "layer": "ortofoto_1_6m_regional",
+  "crs": "EPSG:3857",
+  "retrieved": "2026-12-03",
+  "exportSize": [
+    4096,
+    4096
+  ],
+  "detailWidthMetres": 30000,
+  "wideWidthMetres": 90000,
+  "validation": "Both exports are HTTP 200 PNGs with alpha 255 throughout; terrain visually inspected.",
+  "name": "76?15?33.53? N, 21?18?04.29? W",
+  "coordinates": [
+    -21.301191666666668,
+    76.25931388888888
+  ],
+  "image": {
+    "file": "img/satellite/northeast-2-spot.jpg",
+    "coordinates": [
+      [
+        -21.435938959284595,
+        76.29128360980737
+      ],
+      [
+        -21.16644437404874,
+        76.29128360980737
+      ],
+      [
+        -21.16644437404874,
+        76.22727105038231
+      ],
+      [
+        -21.435938959284595,
+        76.22727105038231
+      ]
+    ]
+  },
+  "wideImage": {
+    "file": "img/satellite/northeast-2-wide-spot.jpg",
+    "coordinates": [
+      [
+        -21.705433544520453,
+        76.35500432626881
+      ],
+      [
+        -20.896949788812883,
+        76.35500432626881
+      ],
+      [
+        -20.896949788812883,
+        76.16296539161087
+      ],
+      [
+        -21.705433544520453,
+        76.16296539161087
+      ]
+    ]
+  }
+}

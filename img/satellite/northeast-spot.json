@@ -1,0 +1,14 @@
+{
+  "file": "northeast-spot.jpg",
+  "source": "Dataforsyningen / Klimadatastyrelsen, Satellitfoto Grønland — SPOT",
+  "service": "https://api.dataforsyningen.dk/wms/gl_satellitfoto",
+  "layer": "ortofoto_1_6m_regional",
+  "nativeResolutionMetres": 1.6,
+  "exportCRS": "EPSG:3857",
+  "exportWidthMetres": 30000,
+  "imageSize": [4096, 4096],
+  "centre": [-22.201731, 76.4168],
+  "retrieved": "2026-12-03",
+  "validation": "HTTP 200 image/png; all alpha values 255; terrain visually inspected. Asiaq 0.2m returned all-transparent images and is excluded.",
+  "licence": "https://dataforsyningen.dk/asset/PDF/rettigheder_vilkaar/Vilk%C3%A5r%20for%20brug%20af%20frie%20geografiske%20data.pdf"
+}

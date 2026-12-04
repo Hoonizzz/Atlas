@@ -44,6 +44,71 @@
       </div>
       <div class="atlas-cover-title"><h1>Matter, Unwritten</h1></div>
     </section>
+    <section class="rock-flour-research" aria-labelledby="rock-flour-title">
+      <div class="rock-flour-layout">
+        <div class="rock-flour-copy">
+          <h2 id="rock-flour-title">Glacier Rock Flour</h2>
+          <p>Glacial rock flour is a fine mineral sediment produced beneath moving glaciers. Stones and rock fragments embedded in the base of the ice scrape and grind against bedrock, breaking it into progressively smaller particles. Ice movement produces the sediment; meltwater carries it into the surrounding landscape.</p>
+          <p>Meltwater transports these particles through streams and rivers into lakes, deltas, and fjords. Some sediment settles along the way, while finer particles remain suspended and give the water its cloudy appearance. Repeated deposition builds up layers of glacial flour.</p>
+          <p>These deposits connect the ice sheet to downstream landscapes. Glacial rock flour is also being studied as a soil amendment, extending its significance from erosion and deposition to potential agricultural uses.</p>
+          <p class="rock-flour-sources">Research: <a href="https://pub.geus.dk/en/publications/mapping-glacial-rock-flour-deposits-in-tasersuaq-southern-west-gr/" target="_blank" rel="noopener noreferrer">GEUS</a> · <a href="https://science.nasa.gov/earth/earth-observatory/silting-the-cold-sea-149135/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a> · <a href="https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/saj2.20352" target="_blank" rel="noopener noreferrer">Soil Science Society of America Journal</a></p>
+        </div>
+        <div class="rock-flour-carousel" role="region" aria-roledescription="carousel" aria-label="Formation, transport, deposition, and harvesting" tabindex="0">
+          <div class="rock-flour-slides" aria-live="polite" aria-atomic="true">
+            <figure class="rock-flour-slide" role="group" aria-label="1 of 4">
+              <img src="img/rock-flour/1.jpg" alt="Diagram of rocks beneath a moving glacier grinding against bedrock" width="1209" height="1209">
+              <figcaption>Glacial flour forms as the ice sheet grinds across bedrock, generating a fine, mineral-rich sediment.</figcaption>
+            </figure>
+            <figure class="rock-flour-slide" role="group" aria-label="2 of 4" hidden>
+              <img src="img/rock-flour/2.png" alt="Diagram of meltwater carrying glacial flour from a glacier into a lake" width="1209" height="1209">
+              <figcaption>Meltwater washes the sediment from under the ice into neighboring lakes and oceans.</figcaption>
+            </figure>
+            <figure class="rock-flour-slide" role="group" aria-label="3 of 4" hidden>
+              <img src="img/rock-flour/3.jpg" alt="Diagram of a sediment-carrying meltwater stream spreading across an outwash plain" width="1209" height="1209">
+              <figcaption>The water deposits the sediment along coastlines, creating layers of glacial flour that build up over time.</figcaption>
+            </figure>
+            <figure class="rock-flour-slide" role="group" aria-label="4 of 4" hidden>
+              <img src="img/rock-flour/4.png" alt="Diagram of machinery collecting glacial flour for processing and use" width="1209" height="1209">
+              <figcaption>Currently, dried glacial flour is harvested by small machinery, sifted to remove stones, and reduced to fine particles for agricultural and other uses.</figcaption>
+            </figure>
+          </div>
+          <p class="rock-flour-image-source">Image source: <a href="https://www.gsd.harvard.edu/2026/03/ground-shift-glacial-flour-and-the-future-of-urbanism-in-greenland/" target="_blank" rel="noopener noreferrer">Harvard Graduate School of Design — Ground Shift</a></p>
+          <nav class="rock-flour-navigation" aria-label="Process images">
+            <button class="rock-flour-prev" type="button" aria-label="Previous image">←</button>
+            <div class="rock-flour-steps">
+              <button type="button" data-step="0" aria-label="Image 1: Formation" aria-current="true">1</button>
+              <button type="button" data-step="1" aria-label="Image 2: Transport">2</button>
+              <button type="button" data-step="2" aria-label="Image 3: Deposition">3</button>
+              <button type="button" data-step="3" aria-label="Image 4: Harvesting">4</button>
+            </div>
+            <button class="rock-flour-next" type="button" aria-label="Next image">→</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="js/rock-flour.js"></script>
+    <section class="meltwater-comparison" aria-labelledby="meltwater-title">
+      <div class="meltwater-layout">
+        <div class="meltwater-copy">
+          <h2 id="meltwater-title">Meltwater in Transition</h2>
+          <p>Meltwater runoff follows a seasonal rhythm. In winter, colder temperatures suppress surface melting, and less meltwater flows from the ice sheet into rivers, lakes, and fjords. In summer, warmer temperatures increase melting and runoff, carrying more water into downstream landscapes.</p>
+          <p>These changing flows also affect glacial rock flour. Summer meltwater transports fine sediment away from the ice, while reduced winter flows limit transport. Sediment is deposited and redistributed as water levels and flow conditions change through the year.</p>
+          <p class="meltwater-source">Images: <a href="https://science.nasa.gov/earth/earth-observatory/flooding-in-kangerlussuaq-greenland-78685/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory — Flooding in Kangerlussuaq, Greenland</a></p>
+        </div>
+        <figure class="meltwater-figure">
+          <div class="image-curtain" style="--curtain-position: 50%">
+            <img class="curtain-base" src="img/kangerlussuaq/2.jpg" alt="Watson River at Kangerlussuaq on July 12, 2012, during summer flooding" width="720" height="480" draggable="false">
+            <img class="curtain-before" src="img/kangerlussuaq/1.jpg" alt="The same view of the Watson River on May 31, 2012, before the July floods" width="720" height="480" draggable="false">
+            <span class="curtain-label curtain-label-before">May 31, 2012</span>
+            <span class="curtain-label curtain-label-after">July 12, 2012</span>
+            <span class="curtain-divider" aria-hidden="true"><span>↔</span></span>
+            <input class="curtain-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare May and July satellite images" aria-valuetext="May image covers 50 percent">
+          </div>
+          <figcaption>Drag the divider to compare the two dates.<br>Example: Kangerlussuaq, May–July 2012. The July image includes flooding; this pair does not show seasonal change alone.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <script type="module" src="js/image-curtain.js"></script>
     <ml-scrollytelling src="stories/nyc.yaml"></ml-scrollytelling>
   </main>
 

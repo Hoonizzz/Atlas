@@ -135,6 +135,22 @@ chapters:
     layers:
       hide: [Greenland_Bed_Visual, stream-ice-8000]
 
+  - id: rock-flour
+    title: Glacier Rock Flour
+    center: [-42.0, 72.0]
+    zoom: 3
+    alignment: center
+    layers:
+      hide: [Greenland_Bed_Visual, stream-ice-8000]
+
+  - id: meltwater-transition
+    title: Meltwater in Transition
+    center: [-42.0, 72.0]
+    zoom: 3
+    alignment: center
+    layers:
+      hide: [Greenland_Bed_Visual, stream-ice-8000]
+
   - id: squirrels
     title: Beneath the Ice
     description: >-
@@ -196,5 +212,23 @@ chapters:
       hide: [Greenland_Bed_Visual]
 
 footer: >-
-  <p>Data: 2018 Central Park Squirrel Census (NYC Open Data). Basemap:
-  OpenFreeMap, © OpenStreetMap contributors.</p>
+  <section class="atlas-data-credits" aria-labelledby="atlas-data-title">
+    <h2 id="atlas-data-title">Data &amp; Sources</h2>
+    <div class="atlas-data-grid">
+      <section><h3>Basemaps &amp; Satellite Imagery</h3>
+      <p>MapTiler Satellite ? primary satellite basemap.</p>
+      <p>Dataforsyningen / Klimadatastyrelsen ? Satellitfoto Gr?nland, SPOT 1.6 m regional imagery. Locally cached extracts for the selected sites.</p>
+      <p>Asiaq / NunaGIS ? Byortofotos orthophotos, where available.</p></section>
+      <section><h3>Ice &amp; Subglacial Terrain</h3>
+      <p>NASA / NSIDC ? BedMachine Greenland v7, bedrock terrain visualization.</p>
+      <p>NASA MEaSUREs / NSIDC ? Greenland ice velocity, annual image overlays for 2015?2024.</p></section>
+      <section><h3>Water &amp; Drainage</h3>
+      <p>Modelled drainage network ? line features from the supplied streams.gpkg dataset, used for stream paths and particle animation.</p>
+      <p>Candidate sites ? coordinates selected and supplied by the author.</p></section>
+      <section><h3>Images &amp; Research</h3>
+      <p>Harvard Graduate School of Design ? <a href="https://www.gsd.harvard.edu/2026/03/ground-shift-glacial-flour-and-the-future-of-urbanism-in-greenland/" target="_blank" rel="noopener noreferrer">Ground Shift</a>, glacial flour process illustrations.</p>
+      <p>NASA Earth Observatory ? <a href="https://science.nasa.gov/earth/earth-observatory/flooding-in-kangerlussuaq-greenland-78685/" target="_blank" rel="noopener noreferrer">Flooding in Kangerlussuaq, Greenland</a>, May 31 and July 12, 2012 comparison images.</p>
+      <p>Glacial rock flour research ? GEUS, NASA Earth Observatory, and Soil Science Society of America Journal.</p>
+      <p>Opening image ? melting.jpg, supplied by the author.</p></section>
+    </div>
+  </section>
